@@ -1,0 +1,60 @@
+{
+  "name": "arabic-helpers",
+  "version": "0.1.0",
+  "description": "Framework-agnostic TypeScript/JavaScript helpers for Arabic text and Egyptian data: mobile numbers, digits, slugs, text normalization, EGP money formatting and Arabic pluralization.",
+  "keywords": [
+    "arabic",
+    "egypt",
+    "egp",
+    "slugify",
+    "pluralization",
+    "phone",
+    "rtl",
+    "localization",
+    "typescript"
+  ],
+  "homepage": "https://github.com/mohmad-dev",
+  "bugs": {
+    "url": "https://github.com/mohmad-dev/arabic-helpers-js/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Mohamed Ahmed Marai Omar",
+    "url": "https://github.com/mohmad-dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohmad-dev/arabic-helpers-js.git"
+  },
+  "type": "commonjs",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node -e \"const fs=require('fs');fs.writeFileSync('dist/esm/package.json',JSON.stringify({type:'module'})+'\\n');fs.writeFileSync('dist/cjs/package.json',JSON.stringify({type:'commonjs'})+'\\n')\"",
+    "prepublishOnly": "npm test",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

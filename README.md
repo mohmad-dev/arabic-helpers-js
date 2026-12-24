@@ -1,0 +1,215 @@
+# arabic-helpers
+
+Framework-agnostic TypeScript/JavaScript helpers for Arabic text and
+Egyptian data — the small utilities every Arabic/RTL product ends up
+rewriting: Egyptian mobile numbers, Arabic-Indic digits, Arabic slugs,
+text normalization for search, EGP money formatting, and correct Arabic
+pluralization.
+
+Zero runtime dependencies. Works in Node.js, browsers, Next.js, React,
+Vue, or anywhere JavaScript runs. Ships ESM + CommonJS builds with
+TypeScript types included.
+
+This is the TypeScript/JavaScript sibling of the PHP package
+[`mohmad-dev/arabic-helpers`](https://packagist.org/packages/mohmad-dev/arabic-helpers),
+with identical semantics — use whichever matches your stack, or both
+when your frontend and backend need to agree.
+
+## Requirements
+
+- Node.js 18+ (or any modern browser/bundler)
+
+## Installation
+
+```bash
+npm install arabic-helpers
+```
+
+## Usage
+
+Import the namespace objects (mirroring the PHP classes), individual
+named functions, or the `Arabic` shortcut facade:
+
+```ts
+import {
+  EgyptianMobile,
+  Digits,
+  ArabicText,
+  Slug,
+  Money,
+  Plural,
+  Arabic,
+  slugify,
+  formatEgp,
+} from "arabic-helpers";
+```
+
+CommonJS works too: `const { EgyptianMobile } = require("arabic-helpers");`
+
+### Egyptian mobile numbers
+
+```ts
+EgyptianMobile.normalize("0101 234 5678");        // "+201012345678"
+EgyptianMobile.normalize("+20 111 234 5678");     // "+201112345678"
+EgyptianMobile.normalize("٠١٢١٢٣٤٥٦٧٨");          // "+201212345678" (Arabic-Indic digits)
+EgyptianMobile.normalize("01312345678");          // null (not a valid prefix)
+EgyptianMobile.isValid("01512345678");            // true
+EgyptianMobile.toLocal("+201012345678");          // "01012345678"
+EgyptianMobile.formatLocal("01012345678");        // "0101 234 5678"
+EgyptianMobile.formatInternational("01012345678");// "+20 101 234 5678"
+EgyptianMobile.operator("01012345678");           // "Vodafone Egypt" (original range;
+                                                  // portability may have moved it)
+```
+
+Valid prefixes: `010` Vodafone Egypt, `011` e& Egypt, `012` Orange
+Egypt, `015` WE. Local, `+20`, `0020`, bare country-code and bare
+national forms are all accepted, with spaces, dashes, dots,
+parentheses, and Arabic-Indic digits. Invalid input returns `null`
+(or `false` from `isValid`); `null`/`undefined` are accepted.
+
+### Digits
+
+```ts
+Digits.toWestern("السعر ٢٥٠ جنيه");       // "السعر 250 جنيه"
+Digits.toArabicIndic("سنة 2026");          // "سنة ٢٠٢٦"
+Digits.toExtendedArabicIndic("2026");      // "۲۰۲۶"
+Digits.containsArabicDigits("رقم ٥");      // true
+```
+
+### Arabic text normalization (for search & matching)
+
+```ts
+ArabicText.normalize("أحمد إبراهيم آمن");                    // "احمد ابراهيم امن"
+ArabicText.normalize("بِسْمِ اللَّهِ");                      // "بسم الله" (diacritics removed)
+ArabicText.normalize("على مصطفى");                           // "علي مصطفي" (ى -> ي)
+ArabicText.normalize("مدرسة", { normalizeTaMarbuta: true }); // "مدرسه" (ة -> ه, opt-in)
+ArabicText.normalize("سنة ٢٠٢٦", { normalizeDigits: true });// "سنة 2026"
+ArabicText.containsArabic("hello مرحبا");                    // true
+ArabicText.arabicRatio("اب cd");                             // 0.5
+```
+
+Every rule is an option: alef forms, ya, ta marbuta, hamza,
+diacritics (tashkeel), tatweel, digits, whitespace collapsing.
+
+### Slugs
+
+```ts
+Slug.slugify("أفضل عيادات الأسنان");        // "afdl-ayadat-alasnan"
+Slug.slugify("Laravel شرح كامل");            // "laravel-shrh-kaml"
+Slug.slugify("عيادة ٢٠٢٦");                 // "ayada-2026"
+Slug.slugify("أفضل عيادات", "_");            // "afdl_ayadat"
+slugify("أفضل عيادات", { separator: "_" });  // "afdl_ayadat"
+```
+
+Arabic letters are transliterated so slugs stay ASCII and shareable.
+It is a practical approximation for readable URLs, not scholarly
+romanization.
+
+### EGP money formatting
+
+```ts
+Money.formatEgp(1234.5);                          // "1,234.50 ج.م."
+Money.formatEgp(1234.5, { arabicDigits: true });  // "١٬٢٣٤٫٥٠ ج.م."
+Money.formatEgp(99, { decimals: 0 });             // "99 ج.م."
+Money.formatEgp(99, { symbol: "EGP" });           // "99.00 EGP"
+Money.formatPiasters(150);                        // "1.50 ج.م."
+formatEgp("٢٥٠");                                 // "250.00 ج.م." (string amounts work)
+```
+
+Formatting only — keep amounts as integer piasters or use a money
+library for arithmetic.
+
+### Arabic pluralization
+
+Arabic has six CLDR plural categories. `Plural` picks the right form
+for any count:
+
+```ts
+const forms = {
+  zero: "لا منتجات",
+  one: "منتج واحد",
+  two: "منتجان",
+  few: "منتجات",   // 3–10
+  many: "منتجًا",   // 11–99
+  other: "منتج",   // 100, 101, 200, …
+};
+
+Plural.label(0, forms);    // "لا منتجات"
+Plural.label(1, forms);    // "منتج واحد"
+Plural.label(2, forms);    // "منتجان"
+Plural.label(5, forms);    // "5 منتجات"
+Plural.label(25, forms);   // "25 منتجًا"
+Plural.label(100, forms);  // "100 منتج"
+Plural.label(5, forms, { arabicDigits: true }); // "٥ منتجات"
+Plural.category(103);      // "few"
+```
+
+### Shortcuts
+
+```ts
+Arabic.normalizeText("أحمد");
+Arabic.slug("أفضل عيادات");
+Arabic.normalizeMobile("0101 234 5678");
+Arabic.egp(250);
+Arabic.plural(3, forms);
+```
+
+Individual named functions are also exported for tree-shaking:
+`normalizeEgyptianMobile`, `egyptianMobileToLocal`,
+`isValidEgyptianMobile`, `egyptianMobileOperator`,
+`formatEgyptianMobileLocal`, `formatEgyptianMobileInternational`,
+`toWesternDigits`, `toArabicIndicDigits`,
+`toExtendedArabicIndicDigits`, `containsArabicDigits`,
+`normalizeArabicText`, `removeDiacritics`, `containsArabic`,
+`arabicRatio`, `slugify`, `formatEgp`, `formatPiasters`,
+`pluralCategory`, `pluralForm`, `pluralLabel` — plus the option/form
+types (`NormalizeArabicTextOptions`, `FormatEgpOptions`,
+`PluralForms`, `PluralCategory`, …).
+
+## Development
+
+```bash
+npm install
+npm test        # builds ESM + CJS, then runs the node:test suite
+npm run build   # tsc dual build into dist/
+```
+
+## Contributing
+
+Issues and pull requests are welcome — see
+[CONTRIBUTING.md](CONTRIBUTING.md). Real-world edge cases (dialects,
+number formats, plural forms) are especially valuable.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+---
+
+## بالعربي
+
+مكتبة TypeScript/JavaScript خفيفة من غير أي dependencies، بتجمع
+الأدوات اللي كل منتج عربي بيحتاجها وبيعيد كتابتها كل مرة. دي النسخة
+الموازية لمكتبة PHP
+[`mohmad-dev/arabic-helpers`](https://packagist.org/packages/mohmad-dev/arabic-helpers)
+بنفس السلوك بالضبط، فتقدر تستخدمها في الفرونت والباك مع بعض:
+
+- **أرقام الموبايل المصرية**: تحويل أي صيغة (محلي، `+20`، `0020`،
+  أرقام عربية ٠١٢) لصيغة موحدة `+20...` والتحقق من البادئات
+  010 / 011 / 012 / 015.
+- **الأرقام**: تحويل بين الأرقام الغربية (0123) والعربية (٠١٢٣).
+- **تطبيع النص العربي** للبحث: توحيد الألف والياء، إزالة التشكيل
+  والتطويل، وتحويل التاء المربوطة اختياريًا.
+- **روابط (Slugs)** من عناوين عربية بحروف لاتينية قابلة للمشاركة.
+- **تنسيق الجنيه المصري**: `1,234.50 ج.م.` أو بالأرقام العربية
+  `١٬٢٣٤٫٥٠ ج.م.`.
+- **الجمع العربي الصحيح** حسب قواعد CLDR: منتج واحد، منتجان،
+  5 منتجات، 25 منتجًا، 100 منتج.
+
+التثبيت:
+
+```bash
+npm install arabic-helpers
+```
+
+المساهمات مرحب بها، خصوصًا حالات حقيقية من لهجات وبلاد عربية مختلفة.
