@@ -1,0 +1,116 @@
+/**
+ * arabic-helpers — framework-agnostic TypeScript/JavaScript helpers for
+ * Arabic text and Egyptian data: Egyptian mobile numbers, Arabic-Indic
+ * digits, Arabic slugs, text normalization for search, EGP money
+ * formatting, and correct Arabic pluralization.
+ *
+ * Zero runtime dependencies. Works in Node.js, browsers, Next.js,
+ * React, Vue, or anywhere JavaScript runs.
+ *
+ * The TypeScript/JavaScript sibling of the PHP package
+ * mohmad-dev/arabic-helpers, with identical semantics.
+ */
+
+import { normalizeArabicText } from "./arabic-text.js";
+import { toArabicIndicDigits, toWesternDigits } from "./digits.js";
+import {
+  isValidEgyptianMobile,
+  normalizeEgyptianMobile,
+} from "./egyptian-mobile.js";
+import { formatEgp } from "./money.js";
+import { pluralLabel, type PluralForms } from "./plural.js";
+import { slugify, type SlugifyOptions } from "./slug.js";
+
+export {
+  ArabicText,
+  arabicRatio,
+  containsArabic,
+  normalizeArabicText,
+  removeDiacritics,
+  type ArabicTextNormalizeOptions,
+  type NormalizeArabicTextOptions,
+} from "./arabic-text.js";
+export {
+  Digits,
+  containsArabicDigits,
+  toArabicIndicDigits,
+  toExtendedArabicIndicDigits,
+  toWesternDigits,
+} from "./digits.js";
+export {
+  EgyptianMobile,
+  egyptianMobileOperator,
+  egyptianMobileToLocal,
+  formatEgyptianMobileInternational,
+  formatEgyptianMobileLocal,
+  isValidEgyptianMobile,
+  normalizeEgyptianMobile,
+} from "./egyptian-mobile.js";
+export {
+  Money,
+  formatEgp,
+  formatPiasters,
+  type FormatEgpOptions,
+  type FormatPiastersOptions,
+} from "./money.js";
+export {
+  Plural,
+  pluralCategory,
+  pluralForm,
+  pluralLabel,
+  type PluralCategory,
+  type PluralForms,
+  type PluralLabelOptions,
+} from "./plural.js";
+export { Slug, slugify, type SlugifyOptions } from "./slug.js";
+
+/**
+ * Convenience facade with short shortcuts to the individual helpers.
+ * Use the dedicated functions/namespaces when you need full options.
+ */
+export const Arabic = {
+  normalizeText(text: string): string {
+    return normalizeArabicText(text);
+  },
+
+  slug(text: string, separatorOrOptions: string | SlugifyOptions = "-"): string {
+    return slugify(text, separatorOrOptions);
+  },
+
+  westernDigits(text: string): string {
+    return toWesternDigits(text);
+  },
+
+  arabicDigits(text: string): string {
+    return toArabicIndicDigits(text);
+  },
+
+  normalizeMobile(number: string | null | undefined): string | null {
+    return normalizeEgyptianMobile(number);
+  },
+
+  isValidMobile(number: string | null | undefined): boolean {
+    return isValidEgyptianMobile(number);
+  },
+
+  egp(
+    amount: number | string,
+    options: { arabicDigits?: boolean } | boolean = {},
+  ): string {
+    const arabicDigits =
+      typeof options === "boolean" ? options : (options.arabicDigits ?? false);
+    return formatEgp(amount, { arabicDigits });
+  },
+
+  plural(
+    count: number,
+    forms: PluralForms,
+    options: { arabicDigits?: boolean } | boolean = {},
+  ): string {
+    const arabicDigits =
+      typeof options === "boolean" ? options : (options.arabicDigits ?? false);
+    return pluralLabel(count, forms, { arabicDigits });
+  },
+} as const;
+
+export default Arabic;
