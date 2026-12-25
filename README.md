@@ -103,6 +103,22 @@ Valid prefixes: `050`/`053`/`055` STC, `054`/`056` Mobily,
 country-code and bare national forms are all accepted, with spaces,
 dashes, dots, parentheses, and Arabic-Indic digits.
 
+### Gulf mobile numbers (UAE, Kuwait, Qatar, Bahrain, Oman)
+
+Bare local numbers are ambiguous across the 8-digit countries, so pass
+the ISO country code — or use the international prefix and let it be
+detected.
+
+```ts
+import { GulfMobile } from "arabic-helpers";
+
+GulfMobile.normalize("0501234567", "AE");  // "+971501234567"
+GulfMobile.normalize("51234567", "KW");    // "+96551234567"
+GulfMobile.normalize("+974 7123 4567");    // "+97471234567"
+GulfMobile.detectCountry("+96891234567");  // "OM"
+GulfMobile.isValid("51234567");            // false (country required)
+```
+
 ### Arabic dates
 
 ```ts
