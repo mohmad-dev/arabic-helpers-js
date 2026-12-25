@@ -127,7 +127,11 @@ Digits.toWestern("السعر ٢٥٠ جنيه");       // "السعر 250 جني�
 Digits.toArabicIndic("سنة 2026");          // "سنة ٢٠٢٦"
 Digits.toExtendedArabicIndic("2026");      // "۲۰۲۶"
 Digits.containsArabicDigits("رقم ٥");      // true
+Digits.fromExtendedArabicIndic("۲۰۲۶");  // "2026"
+Digits.toWestern("١٢٣ ۴۵۶");  // "123 456" (mixed scripts)
 ```
+
+Arabic-Indic digits (١٢٣, U+0660–U+0669) are common in Egypt and the Levant, while extended Arabic-Indic digits (۱۲۳, U+06F0–U+06F9) are used in Persian and Urdu. `toWestern` converts both scripts — even mixed in one string — and `fromExtendedArabicIndic` handles the extended set explicitly.  
 
 ### Arabic text normalization (for search & matching)
 
