@@ -11,7 +11,12 @@
     "phone",
     "rtl",
     "localization",
-    "typescript"
+    "typescript",
+    "phone-number",
+    "text-normalization",
+    "saudi-arabia",
+    "arabic-numerals",
+    "zero-dependency"
   ],
   "homepage": "https://github.com/mohmad-dev",
   "bugs": {

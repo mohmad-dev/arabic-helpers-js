@@ -1,5 +1,8 @@
 # arabic-helpers
 
+[![Tests](https://img.shields.io/github/actions/workflow/status/mohmad-dev/arabic-helpers-js/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/mohmad-dev/arabic-helpers-js/actions)
+[![License](https://img.shields.io/github/license/mohmad-dev/arabic-helpers-js?style=flat-square)](LICENSE)
+
 Framework-agnostic TypeScript/JavaScript helpers for Arabic text and
 Egyptian data — the small utilities every Arabic/RTL product ends up
 rewriting: Egyptian and Saudi mobile numbers, Arabic dates, Arabic-Indic digits,
@@ -22,8 +25,28 @@ when your frontend and backend need to agree.
 
 ## Installation
 
+> **Not published to npm yet.** `npm view arabic-helpers` currently returns 404, so
+> `npm install arabic-helpers` will not work. The `"arabic-helpers"` import paths below
+> are the package name from `package.json`; until it is published, build from source:
+
 ```bash
-npm install arabic-helpers
+git clone https://github.com/mohmad-dev/arabic-helpers-js.git
+cd arabic-helpers-js
+npm install
+npm run build   # outputs dist/esm and dist/cjs
+```
+
+Then import from `./dist/cjs/index.js` (CommonJS) or `./dist/esm/index.js` (ESM), or
+install the folder into your project with `npm install ../arabic-helpers-js`.
+
+## Quickstart
+
+```js
+const { EgyptianMobile, formatEgp, slugify } = require("./dist/cjs/index.js");
+
+EgyptianMobile.normalize("0101 234 5678"); // "+201012345678"
+formatEgp(1234.5);                         // "1,234.50 ج.م."
+slugify("أفضل عيادات");                    // "afdl-ayadat"
 ```
 
 ## Usage
@@ -187,13 +210,13 @@ Plural.category(103);      // "few"
 ### Shortcuts
 
 ```ts
-Arabic.normalizeText("أحمد");
-Arabic.slug("أفضل عيادات");
-Arabic.normalizeMobile("0101 234 5678");
-Arabic.normalizeSaudiMobile("0501 234 567");
-Arabic.arabicDate(new Date());
-Arabic.egp(250);
-Arabic.plural(3, forms);
+Arabic.normalizeText("أحمد");                // "احمد"
+Arabic.slug("أفضل عيادات");                  // "afdl-ayadat"
+Arabic.normalizeMobile("0101 234 5678");     // "+201012345678"
+Arabic.normalizeSaudiMobile("0501 234 567"); // "+966501234567"
+Arabic.arabicDate(new Date(2026, 11, 25));   // "25 ديسمبر 2026"
+Arabic.egp(250);                             // "250.00 ج.م."
+Arabic.plural(3, forms);                     // "3 منتجات"
 ```
 
 Individual named functions are also exported for tree-shaking:
@@ -211,6 +234,28 @@ Individual named functions are also exported for tree-shaking:
 `pluralCategory`, `pluralForm`, `pluralLabel` — plus the option/form
 types (`NormalizeArabicTextOptions`, `FormatEgpOptions`,
 `PluralForms`, `PluralCategory`, …).
+
+## API overview
+
+| Namespace | Main functions | Purpose |
+| --- | --- | --- |
+| `EgyptianMobile` | `normalize`, `isValid`, `toLocal`, `formatLocal`, `formatInternational`, `operator` | Egyptian mobile numbers (010/011/012/015) |
+| `SaudiMobile` | same as above | Saudi mobile numbers (05x) |
+| `ArabicDate` | `format`, `monthName`, `weekdayName` | Gregorian dates in Arabic |
+| `Digits` | `toWestern`, `toArabicIndic`, `toExtendedArabicIndic`, `containsArabicDigits` | Digit conversion |
+| `ArabicText` | `normalize`, `removeDiacritics`, `containsArabic`, `arabicRatio` | Search-oriented normalization |
+| `Slug` | `slugify` | ASCII slugs from Arabic |
+| `Money` | `formatEgp`, `formatPiasters` | EGP formatting |
+| `Plural` | `label`, `form`, `category` | CLDR Arabic plurals |
+| `Arabic` | `normalizeText`, `slug`, `normalizeMobile`, `normalizeSaudiMobile`, `arabicDate`, `egp`, `plural` | Shortcut facade |
+
+## Limitations
+
+- Plural `forms` must contain all six keys (`zero`, `one`, `two`, `few`, `many`, `other`); a missing key throws `Plural forms must include '<key>'.`
+- Dates are Gregorian only (no Hijri) and read in local time.
+- Mobile operator names reflect the original number ranges; number portability may differ.
+- Slugs are a readable approximation, not scholarly romanization.
+- Money helpers format only; they do no arithmetic.
 
 ## Development
 
@@ -257,10 +302,6 @@ MIT — see [LICENSE](LICENSE).
 - **الجمع العربي الصحيح** حسب قواعد CLDR: منتج واحد، منتجان،
   5 منتجات، 25 منتجًا، 100 منتج.
 
-التثبيت:
-
-```bash
-npm install arabic-helpers
-```
+التثبيت: المكتبة لسه مش منشورة على npm — شوف قسم Installation فوق للبناء من المصدر.
 
 المساهمات مرحب بها، خصوصًا حالات حقيقية من لهجات وبلاد عربية مختلفة.
