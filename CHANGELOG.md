@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- `SaudiMobile`: normalize/validate Saudi mobile numbers
+  (050/053/054/055/056/057/058/059) to E.164 and local formats,
+  operator lookup, human-readable grouping, Arabic-Indic digit
+  support — mirroring the PHP package's v0.2.0.
+- `ArabicDate`: Arabic Gregorian month/weekday names with Egyptian
+  (default) and standard Levantine/Gulf variants, optional weekday
+  prefix and Arabic-Indic digits.
+- `Arabic.normalizeSaudiMobile()` and `Arabic.arabicDate()` facade
+  shortcuts, plus named function exports for both modules.
+- 30 new tests (112 total).
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

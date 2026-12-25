@@ -1,7 +1,7 @@
 {
   "name": "arabic-helpers",
-  "version": "0.1.0",
-  "description": "Framework-agnostic TypeScript/JavaScript helpers for Arabic text and Egyptian data: mobile numbers, digits, slugs, text normalization, EGP money formatting and Arabic pluralization.",
+  "version": "0.2.0",
+  "description": "Framework-agnostic TypeScript/JavaScript helpers for Arabic text and Egyptian/Saudi data: mobile numbers, Arabic dates, digits, slugs, text normalization, EGP money formatting and Arabic pluralization.",
   "keywords": [
     "arabic",
     "egypt",

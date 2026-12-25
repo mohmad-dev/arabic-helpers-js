@@ -2,7 +2,8 @@
 
 Framework-agnostic TypeScript/JavaScript helpers for Arabic text and
 Egyptian data — the small utilities every Arabic/RTL product ends up
-rewriting: Egyptian mobile numbers, Arabic-Indic digits, Arabic slugs,
+rewriting: Egyptian and Saudi mobile numbers, Arabic dates, Arabic-Indic digits,
+Arabic slugs,
 text normalization for search, EGP money formatting, and correct Arabic
 pluralization.
 
@@ -33,6 +34,8 @@ named functions, or the `Arabic` shortcut facade:
 ```ts
 import {
   EgyptianMobile,
+  SaudiMobile,
+  ArabicDate,
   Digits,
   ArabicText,
   Slug,
@@ -66,6 +69,43 @@ Egypt, `015` WE. Local, `+20`, `0020`, bare country-code and bare
 national forms are all accepted, with spaces, dashes, dots,
 parentheses, and Arabic-Indic digits. Invalid input returns `null`
 (or `false` from `isValid`); `null`/`undefined` are accepted.
+
+### Saudi mobile numbers
+
+```ts
+SaudiMobile.normalize("0501 234 567");          // "+966501234567"
+SaudiMobile.normalize("+966 54 123 4567");      // "+966541234567"
+SaudiMobile.normalize("٠٥٨١٢٣٤٥٦٧");            // "+966581234567" (Arabic-Indic digits)
+SaudiMobile.normalize("0511234567");            // null (not a valid prefix)
+SaudiMobile.isValid("0571234567");              // true
+SaudiMobile.toLocal("+966501234567");           // "0501234567"
+SaudiMobile.formatLocal("0501234567");          // "0501 234 567"
+SaudiMobile.formatInternational("0501234567"); // "+966 50 123 4567"
+SaudiMobile.operator("0501234567");             // "STC" (original range;
+                                                // portability may have moved it)
+```
+
+Valid prefixes: `050`/`053`/`055` STC, `054`/`056` Mobily,
+`058`/`059` Zain, `057` Virgin Mobile. Local, `+966`, `00966`, bare
+country-code and bare national forms are all accepted, with spaces,
+dashes, dots, parentheses, and Arabic-Indic digits.
+
+### Arabic dates
+
+```ts
+ArabicDate.format(new Date(2026, 11, 25));                        // "25 ديسمبر 2026"
+ArabicDate.format(new Date(2026, 11, 25), { withWeekday: true });// "الجمعة، 25 ديسمبر 2026"
+ArabicDate.format(new Date(2026, 0, 5), { variant: "standard" }); // "5 كانون الثاني 2026"
+ArabicDate.format(new Date(2026, 11, 25), { arabicDigits: true });// "٢٥ ديسمبر ٢٠٢٦"
+ArabicDate.monthName(8);                                          // "أغسطس"
+ArabicDate.monthName(8, "standard");                              // "آب"
+ArabicDate.weekdayName(new Date(2026, 11, 25));                   // "الجمعة"
+```
+
+Egyptian month names (يناير، فبراير، مارس…) are the default; the
+`standard` variant uses the Levantine/Gulf names (كانون الثاني، شباط،
+آذار…). Gregorian dates only — no Hijri conversion. Dates are read in
+local time.
 
 ### Digits
 
@@ -150,6 +190,8 @@ Plural.category(103);      // "few"
 Arabic.normalizeText("أحمد");
 Arabic.slug("أفضل عيادات");
 Arabic.normalizeMobile("0101 234 5678");
+Arabic.normalizeSaudiMobile("0501 234 567");
+Arabic.arabicDate(new Date());
 Arabic.egp(250);
 Arabic.plural(3, forms);
 ```
@@ -158,6 +200,10 @@ Individual named functions are also exported for tree-shaking:
 `normalizeEgyptianMobile`, `egyptianMobileToLocal`,
 `isValidEgyptianMobile`, `egyptianMobileOperator`,
 `formatEgyptianMobileLocal`, `formatEgyptianMobileInternational`,
+`normalizeSaudiMobile`, `saudiMobileToLocal`, `isValidSaudiMobile`,
+`saudiMobileOperator`, `formatSaudiMobileLocal`,
+`formatSaudiMobileInternational`, `arabicMonthName`,
+`arabicWeekdayName`, `formatArabicDate`,
 `toWesternDigits`, `toArabicIndicDigits`,
 `toExtendedArabicIndicDigits`, `containsArabicDigits`,
 `normalizeArabicText`, `removeDiacritics`, `containsArabic`,
@@ -194,6 +240,11 @@ MIT — see [LICENSE](LICENSE).
 [`mohmad-dev/arabic-helpers`](https://packagist.org/packages/mohmad-dev/arabic-helpers)
 بنفس السلوك بالضبط، فتقدر تستخدمها في الفرونت والباك مع بعض:
 
+- **أرقام الموبايل السعودية**: تحويل أي صيغة (محلي، `+966`، `00966`،
+  أرقام عربية ٠٥٠) لصيغة موحدة `+966...` والتحقق من البادئات
+  050 / 053 / 054 / 055 / 056 / 057 / 058 / 059، مع معرفة المشغّل الأصلي.
+- **التواريخ بالعربي**: أسماء الشهور المصرية (يناير…ديسمبر) أو القياسية
+  (كانون الثاني…كانون الأول) وأيام الأسبوع، مع أرقام عربية اختيارية.
 - **أرقام الموبايل المصرية**: تحويل أي صيغة (محلي، `+20`، `0020`،
   أرقام عربية ٠١٢) لصيغة موحدة `+20...` والتحقق من البادئات
   010 / 011 / 012 / 015.
