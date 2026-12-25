@@ -1,7 +1,7 @@
 /**
  * arabic-helpers — framework-agnostic TypeScript/JavaScript helpers for
- * Arabic text and Egyptian data: Egyptian mobile numbers, Arabic-Indic
- * digits, Arabic slugs, text normalization for search, EGP money
+ * Arabic text and Egyptian/Saudi data: Egyptian and Saudi mobile
+ * numbers, Arabic dates, Arabic-Indic digits, Arabic slugs, text normalization for search, EGP money
  * formatting, and correct Arabic pluralization.
  *
  * Zero runtime dependencies. Works in Node.js, browsers, Next.js,
@@ -11,6 +11,7 @@
  * mohmad-dev/arabic-helpers, with identical semantics.
  */
 
+import { formatArabicDate } from "./arabic-date.js";
 import { normalizeArabicText } from "./arabic-text.js";
 import { toArabicIndicDigits, toWesternDigits } from "./digits.js";
 import {
@@ -19,6 +20,7 @@ import {
 } from "./egyptian-mobile.js";
 import { formatEgp } from "./money.js";
 import { pluralLabel, type PluralForms } from "./plural.js";
+import { normalizeSaudiMobile } from "./saudi-mobile.js";
 import { slugify, type SlugifyOptions } from "./slug.js";
 
 export {
@@ -63,6 +65,23 @@ export {
   type PluralLabelOptions,
 } from "./plural.js";
 export { Slug, slugify, type SlugifyOptions } from "./slug.js";
+export {
+  SaudiMobile,
+  formatSaudiMobileInternational,
+  formatSaudiMobileLocal,
+  isValidSaudiMobile,
+  normalizeSaudiMobile,
+  saudiMobileOperator,
+  saudiMobileToLocal,
+} from "./saudi-mobile.js";
+export {
+  ArabicDate,
+  arabicMonthName,
+  arabicWeekdayName,
+  formatArabicDate,
+  type ArabicMonthVariant,
+  type FormatArabicDateOptions,
+} from "./arabic-date.js";
 
 /**
  * Convenience facade with short shortcuts to the individual helpers.
@@ -91,6 +110,14 @@ export const Arabic = {
 
   isValidMobile(number: string | null | undefined): boolean {
     return isValidEgyptianMobile(number);
+  },
+
+  normalizeSaudiMobile(number: string | null | undefined): string | null {
+    return normalizeSaudiMobile(number);
+  },
+
+  arabicDate(date: Date, withWeekday = false): string {
+    return formatArabicDate(date, { withWeekday });
   },
 
   egp(
