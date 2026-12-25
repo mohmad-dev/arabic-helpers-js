@@ -1,4 +1,4 @@
-# arabic-helpers
+# @mohmad-dev/arabic-helpers-js
 
 [![Tests](https://img.shields.io/github/actions/workflow/status/mohmad-dev/arabic-helpers-js/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/mohmad-dev/arabic-helpers-js/actions)
 [![License](https://img.shields.io/github/license/mohmad-dev/arabic-helpers-js?style=flat-square)](LICENSE)
@@ -25,24 +25,14 @@ when your frontend and backend need to agree.
 
 ## Installation
 
-> **Not published to npm yet.** `npm view arabic-helpers` currently returns 404, so
-> `npm install arabic-helpers` will not work. The `"arabic-helpers"` import paths below
-> are the package name from `package.json`; until it is published, build from source:
-
 ```bash
-git clone https://github.com/mohmad-dev/arabic-helpers-js.git
-cd arabic-helpers-js
-npm install
-npm run build   # outputs dist/esm and dist/cjs
+npm install @mohmad-dev/arabic-helpers-js
 ```
-
-Then import from `./dist/cjs/index.js` (CommonJS) or `./dist/esm/index.js` (ESM), or
-install the folder into your project with `npm install ../arabic-helpers-js`.
 
 ## Quickstart
 
 ```js
-const { EgyptianMobile, formatEgp, slugify } = require("./dist/cjs/index.js");
+const { EgyptianMobile, formatEgp, slugify } = require("@mohmad-dev/arabic-helpers-js");
 
 EgyptianMobile.normalize("0101 234 5678"); // "+201012345678"
 formatEgp(1234.5);                         // "1,234.50 ج.م."
@@ -67,10 +57,10 @@ import {
   Arabic,
   slugify,
   formatEgp,
-} from "arabic-helpers";
+} from "@mohmad-dev/arabic-helpers-js";
 ```
 
-CommonJS works too: `const { EgyptianMobile } = require("arabic-helpers");`
+CommonJS works too: `const { EgyptianMobile } = require("@mohmad-dev/arabic-helpers-js");`
 
 ### Egyptian mobile numbers
 
