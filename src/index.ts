@@ -20,6 +20,7 @@ import {
 } from "./egyptian-mobile.js";
 import { formatEgp } from "./money.js";
 import { pluralLabel, type PluralForms } from "./plural.js";
+import { normalizeGulfMobile } from "./gulf-mobile.js";
 import { normalizeSaudiMobile } from "./saudi-mobile.js";
 import { slugify, type SlugifyOptions } from "./slug.js";
 
@@ -75,6 +76,15 @@ export {
   saudiMobileToLocal,
 } from "./saudi-mobile.js";
 export {
+  GulfMobile,
+  detectGulfCountry,
+  formatGulfMobileInternational,
+  gulfCountries,
+  isValidGulfMobile,
+  normalizeGulfMobile,
+  type GulfCountry,
+} from "./gulf-mobile.js";
+export {
   ArabicDate,
   arabicMonthName,
   arabicWeekdayName,
@@ -115,7 +125,12 @@ export const Arabic = {
   normalizeSaudiMobile(number: string | null | undefined): string | null {
     return normalizeSaudiMobile(number);
   },
-
+  normalizeGulfMobile(
+    number: string | null | undefined,
+    country?: string | null,
+  ): string | null {
+    return normalizeGulfMobile(number, country);
+  },
   arabicDate(date: Date, withWeekday = false): string {
     return formatArabicDate(date, { withWeekday });
   },
