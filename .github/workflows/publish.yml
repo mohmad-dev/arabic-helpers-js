@@ -22,7 +22,7 @@ jobs:
       - run: npm run build
       - run: npm test
       - name: Verify package name
-        run: test "$(node -p \"require('./package.json').name\")" = "@mohmad-dev/arabic-helpers-js"
+        run: node -e "if (require('./package.json').name !== '@mohmad-dev/arabic-helpers-js') process.exit(1)"
       - name: Publish
         run: npm publish --access public --provenance
         env:
