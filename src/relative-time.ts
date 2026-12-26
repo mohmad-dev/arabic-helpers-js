@@ -1,0 +1,3 @@
+export type RelativeUnit=Intl.RelativeTimeFormatUnit;
+export function formatRelativeArabic(value:number,unit:RelativeUnit,locale='ar-EG'):string{return new Intl.RelativeTimeFormat(locale,{numeric:'auto'}).format(value,unit);}
+export function relativeFromNow(date:Date,now=new Date(),locale='ar-EG'):string{const seconds=Math.round((date.getTime()-now.getTime())/1000);const abs=Math.abs(seconds);const units:[number,RelativeUnit][]=[[60,'second'],[3600,'minute'],[86400,'hour'],[2592000,'day'],[31536000,'month'],[Infinity,'year']];let divisor=1;for(const[limit,unit]of units){if(abs<limit)return formatRelativeArabic(Math.round(seconds/divisor),unit,locale);divisor=limit;}return formatRelativeArabic(0,'second',locale);}

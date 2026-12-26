@@ -1,0 +1,2 @@
+export function formatHijri(date:Date,locale='ar-SA-u-ca-islamic'):string{return new Intl.DateTimeFormat(locale,{day:'numeric',month:'long',year:'numeric'}).format(date);}
+export function hijriParts(date:Date):{day:number;month:number;year:number}{const parts=new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(date);const get=(type:string)=>Number(parts.find(p=>p.type===type)?.value);return{day:get('day'),month:get('month'),year:get('year')};}

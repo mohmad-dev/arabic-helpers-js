@@ -390,3 +390,15 @@ MIT — see [LICENSE](LICENSE).
 التثبيت: المكتبة لسه مش منشورة على npm — شوف قسم Installation فوق للبناء من المصدر.
 
 المساهمات مرحب بها، خصوصًا حالات حقيقية من لهجات وبلاد عربية مختلفة.
+
+
+## More helpers
+
+- `hasArabic`, `arabicLetterRatio`, `isMostlyArabic` — detect Arabic script in mixed text.
+- `compareArabic`, `sortArabic`, `sortByArabic` — Arabic collation ordering.
+- `formatRelativeArabic`, `relativeFromNow` — "أمس", "بعد ساعتين", and friends.
+- `formatHijri`, `hijriParts` — Hijri calendar formatting via `Intl`.
+- `formatCompactArabic`, `formatPercentArabic` — compact numbers and percents.
+- `maskPhone` — mask the middle of a phone number for display.
+- `truncateArabic`, `graphemeLength` — truncate without splitting combining marks.
+- `arabicInitials`, `firstName` — name initials for avatars and cards.
