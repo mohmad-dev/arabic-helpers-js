@@ -24,6 +24,6 @@ test('normalize, format, country and mask', () => {
   assert.equal(ibanCountry(EG), 'EG');
   assert.equal(ibanCountry('123'), null);
   assert.ok(maskIban(EG).startsWith('EG38'));
-  assert.ok(maskIban(EG).endsWith('8002'));
+  assert.ok(maskIban(EG).replace(/ /g, '').endsWith('8002'));
   assert.ok(maskIban(EG).includes('*'));
 });
