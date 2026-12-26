@@ -267,6 +267,81 @@ types (`NormalizeArabicTextOptions`, `FormatEgpOptions`,
 - Slugs are a readable approximation, not scholarly romanization.
 - Money helpers format only; they do no arithmetic.
 
+### Next.js (App Router)
+
+The package is plain ESM/CJS with zero runtime dependencies and no
+browser-only or Node-only APIs, so the same helpers work in Server
+Components, Route Handlers, and Client Components — no
+`transpilePackages` or dynamic import needed.
+
+Server Component — format prices and build shareable slugs on the
+server, so the HTML arrives already localized:
+
+```tsx
+// app/products/page.tsx
+import { Money, Slug } from "arabic-helpers";
+
+export default async function ProductsPage() {
+  const products = await getProducts(); // your data layer
+  return (
+    <ul dir="rtl" lang="ar">
+      {products.map((p) => (
+        <li key={p.id}>
+          <a href={`/products/${Slug.slugify(p.name)}`}>{p.name}</a>
+          {" — "}
+          {Money.formatEgp(p.price, { arabicDigits: true })}
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+Route Handler — normalize a phone number and a search query before
+they hit your database, so `٠١٠١٢٣٤٥٦٧٨`, `0101 234 5678`, and
+`+201012345678` all match the same customer:
+
+```ts
+// app/api/search/route.ts
+import { ArabicText, EgyptianMobile } from "arabic-helpers";
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const phone = EgyptianMobile.normalize(searchParams.get("phone") ?? "");
+  const query = ArabicText.normalize(searchParams.get("q") ?? "");
+  // phone: "+201012345678" or null when invalid
+  // query: diacritics/tatweel removed, alef/ya unified for matching
+  return Response.json({ phone, query });
+}
+```
+
+Client Component — validate as the user types; the helpers are pure
+functions, so they are safe to run on every keystroke:
+
+```tsx
+"use client";
+import { useState } from "react";
+import { EgyptianMobile } from "arabic-helpers";
+
+export function PhoneField() {
+  const [value, setValue] = useState("");
+  const valid = EgyptianMobile.isValid(value);
+  return (
+    <label>
+      رقم الموبايل
+      <input
+        dir="ltr"
+        inputMode="tel"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        aria-invalid={value !== "" && !valid}
+      />
+      {value !== "" && !valid && <span>رقم غير صحيح</span>}
+    </label>
+  );
+}
+```
+
 ## Development
 
 ```bash
