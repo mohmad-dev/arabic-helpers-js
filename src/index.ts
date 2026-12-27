@@ -160,3 +160,11 @@ export default Arabic;
 export { normalizeIban, formatIban, isValidIban, ibanCountry, maskIban } from "./iban.js";
 
 export { EGYPTIAN_GOVERNORATES, normalizeEgyptianId, egyptianIdBirthDate, isValidEgyptianIdFormat, egyptianIdGovernorate, egyptianIdGovernorateCode, egyptianIdGender, egyptianIdAge, isEgyptianIdAdult, maskEgyptianId, formatEgyptianId, parseEgyptianId, type EgyptianIdInfo } from "./egyptian-id.js";
+export { hasArabic, arabicRatio as arabicLetterRatio, isMostlyArabic } from "./contains-arabic.js";
+export { compareArabic, sortArabic, sortByArabic } from "./arabic-sort.js";
+export { formatRelativeArabic, relativeFromNow } from "./relative-time.js";
+export { formatHijri, hijriParts } from "./hijri-date.js";
+export { formatCompactArabic, formatPercentArabic } from "./compact-number.js";
+export { maskPhone } from "./mask-phone.js";
+export { truncateArabic, graphemeLength } from "./truncate.js";
+export { arabicInitials, firstName } from "./initials.js";
