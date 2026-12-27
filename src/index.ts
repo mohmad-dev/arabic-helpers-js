@@ -36,6 +36,7 @@ export {
 export {
   Digits,
   containsArabicDigits,
+  parseArabicNumber,
   toArabicIndicDigits,
   toExtendedArabicIndicDigits,
   toWesternDigits,
@@ -168,3 +169,9 @@ export { formatCompactArabic, formatPercentArabic } from "./compact-number.js";
 export { maskPhone } from "./mask-phone.js";
 export { truncateArabic, graphemeLength } from "./truncate.js";
 export { arabicInitials, firstName } from "./initials.js";
+
+export {
+  NumberWords,
+  numberToArabicWords,
+  type NumberToArabicWordsOptions,
+} from "./number-words.js";

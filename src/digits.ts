@@ -48,10 +48,71 @@ export function containsArabicDigits(value: string): boolean {
   return /[٠-٩۰-۹]/.test(value);
 }
 
+/**
+ * Parse a number written with Arabic-Indic or Extended Arabic-Indic
+ * digits, Arabic separators (٫ decimal U+066B, ٬ thousands U+066C),
+ * Western separators, or a mix — the inverse of the formatting
+ * helpers, for values users type or paste back from a localized UI.
+ *
+ * Accepts an optional sign (`-`, `+`, or U+2212 minus), thousands
+ * separators, surrounding whitespace, and a trailing percent sign
+ * (`%` or `٪`), which divides by 100. Returns `null` for anything
+ * that is not a single well-formed number (empty, letters, two
+ * decimal points, `null`/`undefined`) instead of `NaN`, so callers
+ * can validate form input with a plain null check.
+ *
+ * @example
+ * parseArabicNumber("١٬٢٣٤٫٥٠"); // 1234.5
+ * parseArabicNumber("1,234.50"); // 1234.5
+ * parseArabicNumber("٥٠٪");      // 0.5
+ * parseArabicNumber("12abc");    // null
+ */
+export function parseArabicNumber(
+  value: string | number | null | undefined,
+): number | null {
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? value : null;
+  }
+  if (value === null || value === undefined) {
+    return null;
+  }
+
+  let text = toWesternDigits(value.trim())
+    .replace(/\u2212/g, "-") // minus sign -> hyphen-minus
+    .replace(/\u066C/g, ",") // Arabic thousands separator
+    .replace(/\u066B/g, "."); // Arabic decimal separator
+
+  let percent = false;
+  if (/[%٪]$/.test(text)) {
+    percent = true;
+    text = text.slice(0, -1).trim();
+  }
+
+  // Thousands separators are only valid in groups of three, so
+  // "1,23" or "12,34,567" are rejected instead of silently mangled.
+  const match = /^([+-]?)(?:(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?|\.(\d+))$/.exec(
+    text,
+  );
+  if (match === null) {
+    return null;
+  }
+
+  const [, sign, integerPart, fractionPart, bareFraction] = match;
+  const normalized = `${sign}${(integerPart ?? "0").replace(/,/g, "")}.${
+    fractionPart ?? bareFraction ?? "0"
+  }`;
+  const parsed = Number(normalized);
+  if (!Number.isFinite(parsed)) {
+    return null;
+  }
+  return percent ? parsed / 100 : parsed;
+}
+
 /** Namespace-style access, mirroring the PHP `Digits` class. */
 export const Digits = {
   toWestern: toWesternDigits,
   toArabicIndic: toArabicIndicDigits,
   toExtendedArabicIndic: toExtendedArabicIndicDigits,
   containsArabicDigits,
+  parse: parseArabicNumber,
 } as const;
