@@ -22,6 +22,18 @@ export interface NormalizeArabicTextOptions {
   normalizeDigits?: boolean;
   /** Trim and collapse runs of whitespace to one space (default true) */
   collapseWhitespace?: boolean;
+  /**
+   * Strip bidi control characters (U+202A–U+202E, U+2066–U+2069,
+   * U+200E/U+200F) that can visually reorder displayed text
+   * (default false; see {@link removeBidiControls})
+   */
+  removeBidiControls?: boolean;
+  /**
+   * Fold Arabic presentation forms (ﷲ, ﻣﺮﺣﺒﺎ) and other compatibility
+   * characters to their standard forms via Unicode NFKC, so text
+   * copied from PDFs matches typed text (default false)
+   */
+  normalizePresentationForms?: boolean;
 }
 
 /** Alias matching the PHP method name. */
@@ -59,9 +71,19 @@ export function normalizeArabicText(
     removeTatweel = true,
     normalizeDigits = false,
     collapseWhitespace = true,
+    removeBidiControls: shouldRemoveBidiControls = false,
+    normalizePresentationForms = false,
   } = options;
 
   let result = text;
+
+  if (normalizePresentationForms) {
+    result = result.normalize("NFKC");
+  }
+
+  if (shouldRemoveBidiControls) {
+    result = removeBidiControls(result);
+  }
 
   if (shouldRemoveDiacritics) {
     result = removeDiacritics(result);
@@ -101,9 +123,18 @@ export function normalizeArabicText(
   return result;
 }
 
+/**
+ * Arabic letters proper — not the whole U+0600 block, so Arabic-Indic
+ * digits (١٢٣), punctuation (؟) and diacritics alone do not count.
+ * Includes the Arabic Supplement/Extended letters and the
+ * presentation-form blocks text copied from PDFs often uses.
+ */
+const ARABIC_LETTER =
+  /[\u0621-\u064A\u066E-\u06D3\u06FA-\u06FC\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFC]/;
+
 /** Whether the string contains at least one Arabic letter. */
 export function containsArabic(text: string): boolean {
-  return /[\u0600-\u06FF]/.test(text);
+  return ARABIC_LETTER.test(text);
 }
 
 /**
@@ -115,14 +146,26 @@ export function arabicRatio(text: string): number {
   if (letters === null || letters.length === 0) {
     return 0;
   }
-  const arabic = text.match(/[\u0621-\u064A\u066E-\u06D3]/g);
-  return (arabic?.length ?? 0) / letters.length;
+  const arabic = letters.filter((letter) => ARABIC_LETTER.test(letter));
+  return arabic.length / letters.length;
+}
+
+/**
+ * Remove Unicode bidi controls (embeddings, overrides and isolates:
+ * U+202A–U+202E, U+2066–U+2069, plus the U+200E/U+200F marks).
+ * User-supplied names/titles carrying U+202E can visually reorder
+ * surrounding UI text (the "Trojan Source" trick); strip them before
+ * display or storage. Ordinary Arabic/Latin text is untouched.
+ */
+export function removeBidiControls(text: string): string {
+  return text.replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "");
 }
 
 /** Namespace-style access, mirroring the PHP `ArabicText` class. */
 export const ArabicText = {
   normalize: normalizeArabicText,
   removeDiacritics,
+  removeBidiControls,
   containsArabic,
   arabicRatio,
 } as const;

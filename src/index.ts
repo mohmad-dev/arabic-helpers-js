@@ -29,6 +29,7 @@ export {
   arabicRatio,
   containsArabic,
   normalizeArabicText,
+  removeBidiControls,
   removeDiacritics,
   type ArabicTextNormalizeOptions,
   type NormalizeArabicTextOptions,
@@ -196,3 +197,11 @@ export {
   arabicToEnglishKeyboard,
   englishToArabicKeyboard,
 } from "./keyboard-layout.js";
+export {
+  ArabicSearch,
+  filterArabicSearch,
+  matchesArabicSearch,
+  scoreArabicSearch,
+  tokenizeArabicSearch,
+  type ArabicSearchOptions,
+} from "./arabic-search.js";
