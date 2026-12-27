@@ -231,3 +231,10 @@ export {
   maskMobileNumber,
   type MaskMobileOptions,
 } from "./privacy-mask.js";
+export {
+  ArabicCurrency,
+  arabicCurrencies,
+  formatArabicCurrency,
+  type ArabicCurrencyCode,
+  type FormatArabicCurrencyOptions,
+} from "./arabic-currency.js";
