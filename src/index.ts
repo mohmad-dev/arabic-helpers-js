@@ -185,14 +185,6 @@ export {
   type HijriDateParts,
 } from "./hijri-date.js";
 export {
-  HijriDate,
-  formatHijriDate,
-  hijriDateParts,
-  hijriMonthName,
-  type FormatHijriDateOptions,
-  type HijriDateParts,
-} from "./hijri-date.js";
-export {
   KeyboardLayout,
   arabicToEnglishKeyboard,
   englishToArabicKeyboard,
