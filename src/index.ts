@@ -224,3 +224,10 @@ export {
   formatArabicDuration,
   type FormatArabicDurationOptions,
 } from "./duration.js";
+export {
+  PrivacyMask,
+  maskArabicName,
+  maskEmail,
+  maskMobileNumber,
+  type MaskMobileOptions,
+} from "./privacy-mask.js";
