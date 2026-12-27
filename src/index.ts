@@ -219,3 +219,8 @@ export {
   arabicOrdinal,
   type ArabicOrdinalOptions,
 } from "./ordinal.js";
+export {
+  Duration,
+  formatArabicDuration,
+  type FormatArabicDurationOptions,
+} from "./duration.js";
