@@ -213,3 +213,4 @@ export {
   truncateArabicText,
   type TruncateArabicTextOptions,
 } from "./text-metrics.js";
+export { Iban, ibanCountries } from "./iban.js";
