@@ -214,3 +214,8 @@ export {
   type TruncateArabicTextOptions,
 } from "./text-metrics.js";
 export { Iban, ibanCountries } from "./iban.js";
+export {
+  Ordinal,
+  arabicOrdinal,
+  type ArabicOrdinalOptions,
+} from "./ordinal.js";
