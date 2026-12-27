@@ -29,6 +29,7 @@ export {
   arabicRatio,
   containsArabic,
   normalizeArabicText,
+  removeBidiControls,
   removeDiacritics,
   type ArabicTextNormalizeOptions,
   type NormalizeArabicTextOptions,
@@ -36,6 +37,7 @@ export {
 export {
   Digits,
   containsArabicDigits,
+  parseArabicNumber,
   toArabicIndicDigits,
   toExtendedArabicIndicDigits,
   toWesternDigits,
@@ -168,3 +170,63 @@ export { formatCompactArabic, formatPercentArabic } from "./compact-number.js";
 export { maskPhone } from "./mask-phone.js";
 export { truncateArabic, graphemeLength } from "./truncate.js";
 export { arabicInitials, firstName } from "./initials.js";
+
+export {
+  NumberWords,
+  numberToArabicWords,
+  type NumberToArabicWordsOptions,
+} from "./number-words.js";
+export {
+  HijriDate,
+  formatHijriDate,
+  hijriDateParts,
+  hijriMonthName,
+  type FormatHijriDateOptions,
+  type HijriDateParts,
+} from "./hijri-date.js";
+export {
+  KeyboardLayout,
+  arabicToEnglishKeyboard,
+  englishToArabicKeyboard,
+} from "./keyboard-layout.js";
+export {
+  ArabicSearch,
+  filterArabicSearch,
+  matchesArabicSearch,
+  scoreArabicSearch,
+  tokenizeArabicSearch,
+  type ArabicSearchOptions,
+} from "./arabic-search.js";
+export {
+  ArabicTextMetrics,
+  arabicReadingTimeLabel,
+  arabicReadingTimeMinutes,
+  countArabicWords,
+  truncateArabicText,
+  type TruncateArabicTextOptions,
+} from "./text-metrics.js";
+export { Iban, ibanCountries } from "./iban.js";
+export {
+  Ordinal,
+  arabicOrdinal,
+  type ArabicOrdinalOptions,
+} from "./ordinal.js";
+export {
+  Duration,
+  formatArabicDuration,
+  type FormatArabicDurationOptions,
+} from "./duration.js";
+export {
+  PrivacyMask,
+  maskArabicName,
+  maskEmail,
+  maskMobileNumber,
+  type MaskMobileOptions,
+} from "./privacy-mask.js";
+export {
+  ArabicCurrency,
+  arabicCurrencies,
+  formatArabicCurrency,
+  type ArabicCurrencyCode,
+  type FormatArabicCurrencyOptions,
+} from "./arabic-currency.js";

@@ -5,6 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `numberToArabicWords()` / `NumberWords`: Arabic number words
+  (تفقيط) for integers up to 999,999,999,999, masculine/feminine.
+- `formatHijriDate()` / `HijriDate`, `hijriDateParts()` and
+  `hijriMonthName()`: richer Hijri (Umm al-Qura) formatting via
+  `Intl`, alongside the existing `formatHijri()` / `hijriParts()`.
+- `englishToArabicKeyboard()` / `arabicToEnglishKeyboard()`:
+  fix text typed with the wrong keyboard layout.
+- `matchesArabicSearch()` / `filterArabicSearch()` /
+  `scoreArabicSearch()` / `tokenizeArabicSearch()`: forgiving
+  Arabic search matching and ranking for client-side lists.
+- `countArabicWords()`, `arabicReadingTimeMinutes()` /
+  `arabicReadingTimeLabel()`, `truncateArabicText()`
+  (grapheme-safe, word-boundary aware).
+- IBAN validation expanded to 16 Arab countries (mod-97 +
+  official lengths), Arabic-digit support, `ibanCountries()` and
+  the `Iban` namespace; `maskIban()` kept.
+- `arabicOrdinal()`: ordinal words for ranks 1-99,
+  masculine/feminine.
+- `formatArabicDuration()`: human durations with correct plural
+  forms ("ساعة و30 دقيقة").
+- `maskMobileNumber()` / `maskEmail()` / `maskArabicName()`:
+  privacy masking for OTP screens and confirmations.
+- `formatArabicCurrency()`: SAR/AED/KWD/QAR/BHD/OMR/JOD/MAD/EGP
+  formatting with each currency's real subunit decimals.
+- `parseArabicNumber()` and `removeBidiControls()` (plus the
+  `removeBidiControls` / `normalizePresentationForms` options on
+  `normalizeArabicText()`).
+
 ## [0.3.0] - 2026-12-26
 
 ### Added
