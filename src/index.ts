@@ -191,3 +191,8 @@ export {
   type FormatHijriDateOptions,
   type HijriDateParts,
 } from "./hijri-date.js";
+export {
+  KeyboardLayout,
+  arabicToEnglishKeyboard,
+  englishToArabicKeyboard,
+} from "./keyboard-layout.js";
