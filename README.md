@@ -267,6 +267,48 @@ types (`NormalizeArabicTextOptions`, `FormatEgpOptions`,
 - Slugs are a readable approximation, not scholarly romanization.
 - Money helpers format only; they do no arithmetic.
 
+### Number words (تفقيط), Hijri dates, ordinals, durations
+
+```ts
+import {
+  numberToArabicWords, formatHijriDate, arabicOrdinal, formatArabicDuration,
+} from "arabic-helpers";
+
+numberToArabicWords(1234);                 // "ألف ومئتان وأربعة وثلاثون"
+numberToArabicWords(3, { gender: "feminine" }); // "ثلاث"
+formatHijriDate(new Date());               // "1 رمضان 1445 هـ" (Umm al-Qura, via Intl)
+arabicOrdinal(21);                         // "الحادي والعشرون"
+arabicOrdinal(1, { gender: "feminine" });  // "الأولى"
+formatArabicDuration(5400);                // "ساعة و30 دقيقة"
+```
+
+### Search, text metrics, keyboard-layout fix
+
+```ts
+import {
+  matchesArabicSearch, filterArabicSearch, truncateArabicText,
+  arabicReadingTimeLabel, englishToArabicKeyboard,
+} from "arabic-helpers";
+
+matchesArabicSearch("عيادات الأسنان", "اسنان");   // true (alef/ta-marbuta/digits folded)
+filterArabicSearch(clinics, "اسنان", (c) => c.name); // ranked, best first
+truncateArabicText("عيادات الأسنان الحديثة", 12);   // "عيادات…" (grapheme-safe)
+arabicReadingTimeLabel(article);                    // "5 دقائق قراءة"
+englishToArabicKeyboard("hgl]vsi");                 // "المدرسه" (wrong-layout fix)
+```
+
+### IBAN, privacy masking, Arab currencies
+
+```ts
+import { isValidIban, formatIban, maskMobileNumber, formatArabicCurrency } from "arabic-helpers";
+
+isValidIban("SA03 8000 0000 6080 1016 7519");  // true (mod-97 + country length)
+formatIban("SA0380000000608010167519");          // "SA03 8000 0000 6080 1016 7519"
+maskMobileNumber("0101 234 5678");               // "+20 10• ••• 5678" (OTP screens)
+formatArabicCurrency(1234.5, "SAR");             // "1,234.50 ر.س."
+formatArabicCurrency(12.5, "KWD");               // "12.500 د.ك." (3 decimals)
+```
+
 ### Next.js (App Router)
 
 The package is plain ESM/CJS with zero runtime dependencies and no
