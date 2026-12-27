@@ -175,3 +175,19 @@ export {
   numberToArabicWords,
   type NumberToArabicWordsOptions,
 } from "./number-words.js";
+export {
+  HijriDate,
+  formatHijriDate,
+  hijriDateParts,
+  hijriMonthName,
+  type FormatHijriDateOptions,
+  type HijriDateParts,
+} from "./hijri-date.js";
+export {
+  HijriDate,
+  formatHijriDate,
+  hijriDateParts,
+  hijriMonthName,
+  type FormatHijriDateOptions,
+  type HijriDateParts,
+} from "./hijri-date.js";
