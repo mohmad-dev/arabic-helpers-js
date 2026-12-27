@@ -205,3 +205,11 @@ export {
   tokenizeArabicSearch,
   type ArabicSearchOptions,
 } from "./arabic-search.js";
+export {
+  ArabicTextMetrics,
+  arabicReadingTimeLabel,
+  arabicReadingTimeMinutes,
+  countArabicWords,
+  truncateArabicText,
+  type TruncateArabicTextOptions,
+} from "./text-metrics.js";
