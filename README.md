@@ -39,6 +39,9 @@ formatEgp(1234.5);                         // "1,234.50 ج.م."
 slugify("أفضل عيادات");                    // "afdl-ayadat"
 ```
 
+The [plain Node.js example](examples/node.mjs) shows how to use these
+helpers together with digits conversion and pluralization.
+
 ## Usage
 
 Import the namespace objects (mirroring the PHP classes), individual
