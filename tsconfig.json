@@ -9,7 +9,7 @@
     "moduleResolution": "bundler",
     "outDir": "dist/esm",
     "rootDir": "src",
-    "sourceMap": true,
+    "sourceMap": false,
     "strict": true,
     "target": "ES2022"
   },

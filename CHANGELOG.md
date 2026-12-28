@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- CommonJS TypeScript consumers now get CJS-flavored types
+  (`dist/cjs/index.d.cts` via `exports["."].require.types`) instead of the
+  ESM declarations, which could masquerade as CJS under
+  `moduleResolution: node16`/`nodenext`.
+- Sourcemaps are no longer generated or shipped, cutting the published
+  tarball from 151 files / 364 kB unpacked to 122 files / 281 kB (the
+  remaining size is the dual ESM+CJS code and declarations).
+- Publish workflow runs on Node 24 (npm >= 11.5.1) so it is ready for npm
+  trusted publishing once the trusted publisher is configured on npmjs.com.
+
 ## v0.4.1 — 2026-12-28
 
 - Docs/metadata: expanded npm keywords and description, and added
