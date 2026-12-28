@@ -56,3 +56,9 @@ test("unsupported currency throws; codes list is complete", () => {
 test("namespace agrees", () => {
   assert.strictEqual(ArabicCurrency.format(1, "SAR"), "1.00 ر.س.");
 });
+
+test("inherited Object.prototype names are not currencies", () => {
+  for (const code of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
+    assert.throws(() => formatArabicCurrency(1, code), RangeError);
+  }
+});

@@ -60,7 +60,12 @@ export function formatArabicCurrency(
   currency: ArabicCurrencyCode,
   options: FormatArabicCurrencyOptions = {},
 ): string {
-  const info = CURRENCIES[currency];
+  // Own-property check only: a plain lookup resolves inherited
+  // Object.prototype members ("constructor", "toString", ...) and would
+  // format with an undefined symbol instead of throwing.
+  const info = Object.hasOwn(CURRENCIES, currency)
+    ? CURRENCIES[currency]
+    : undefined;
   if (info === undefined) {
     throw new RangeError(
       `Unsupported currency '${currency}', expected one of ${arabicCurrencies().join(", ")}.`,
