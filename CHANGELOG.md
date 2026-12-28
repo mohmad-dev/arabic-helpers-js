@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.3] - 2026-12-29
+
+### Fixed
+
+- `formatArabicCurrency` now rejects inherited `Object.prototype` names
+  (`"constructor"`, `"toString"`, `"__proto__"`, ...) as currency codes with
+  a `RangeError`, instead of formatting with an `undefined` symbol.
+
 ## [0.4.2] - 2026-12-29
 
 ### Fixed
