@@ -16,13 +16,26 @@
     "text-normalization",
     "saudi-arabia",
     "arabic-numerals",
-    "zero-dependency"
+    "zero-dependency",
+    "i18n",
+    "arabic-text",
+    "egyptian-phone",
+    "mobile-number",
+    "money-formatting",
+    "date-formatting",
+    "nextjs",
+    "react",
+    "arabic-slug",
+    "العربية"
   ],
-  "homepage": "https://github.com/mohmad-dev",
+  "homepage": "https://github.com/mohmad-dev/arabic-helpers-js",
   "bugs": {
     "url": "https://github.com/mohmad-dev/arabic-helpers-js/issues"
   },
-  "license": "MIT", "publishConfig": { "access": "public" },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": {
     "name": "Mohamed Ahmed Marai Omar",
     "url": "https://github.com/mohmad-dev"

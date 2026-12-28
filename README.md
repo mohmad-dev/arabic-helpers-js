@@ -398,6 +398,14 @@ Issues and pull requests are welcome — see
 [CONTRIBUTING.md](CONTRIBUTING.md). Real-world edge cases (dialects,
 number formats, plural forms) are especially valuable.
 
+## Related packages
+
+- [`@mohmad-dev/egypt-id-js`](https://www.npmjs.com/package/@mohmad-dev/egypt-id-js) — parse & validate 14-digit Egyptian National IDs (الرقم القومي)
+- [`@mohmad-dev/bidi-guard`](https://www.npmjs.com/package/@mohmad-dev/bidi-guard) — Arabic i18n & bidi QA for CI: locale drift, CLDR plurals, digit mix-ups
+- [`@mohmad-dev/rtlguard`](https://www.npmjs.com/package/@mohmad-dev/rtlguard) — RTL / CSS logical-properties / bidi checker for CI (Next.js, React, Laravel)
+- [`@mohmad-dev/webhook-verify`](https://www.npmjs.com/package/@mohmad-dev/webhook-verify) — webhook signature verification for Stripe, GitHub, Shopify, Slack & more (Edge-ready)
+- [`@mohmad-dev/shipproof`](https://www.npmjs.com/package/@mohmad-dev/shipproof) — pre-ship release gate: secret/manifest/CI audit with a verifiable proof receipt
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
@@ -429,7 +437,7 @@ MIT — see [LICENSE](LICENSE).
 - **الجمع العربي الصحيح** حسب قواعد CLDR: منتج واحد، منتجان،
   5 منتجات، 25 منتجًا، 100 منتج.
 
-التثبيت: المكتبة لسه مش منشورة على npm — شوف قسم Installation فوق للبناء من المصدر.
+التثبيت: `npm install @mohmad-dev/arabic-helpers-js` — شوف قسم Installation فوق.
 
 المساهمات مرحب بها، خصوصًا حالات حقيقية من لهجات وبلاد عربية مختلفة.
 
