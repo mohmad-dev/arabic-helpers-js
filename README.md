@@ -41,6 +41,8 @@ slugify("أفضل عيادات");                    // "afdl-ayadat"
 
 The [plain Node.js example](examples/node.mjs) shows how to use these
 helpers together with digits conversion and pluralization.
+The [React Native example](examples/react-native.md) formats a price and validates
+an Egyptian mobile number in a form.
 
 ## Usage
 
